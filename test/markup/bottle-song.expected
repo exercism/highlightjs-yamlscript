@@ -1,0 +1,23 @@
+<span class="hljs-meta">!YS-v0</span>
+
+nums <span class="hljs-operator">=</span>:
+  zipmap (<span class="hljs-number">2</span> <span class="hljs-operator">..</span> <span class="hljs-number">10</span>):
+    <span class="hljs-title function_ invoke__">qw</span>(<span class="hljs-string">two</span> <span class="hljs-string">three</span> <span class="hljs-string">four</span> <span class="hljs-string">five</span> <span class="hljs-string">six</span> <span class="hljs-string">seven</span> <span class="hljs-string">eight</span> <span class="hljs-string">nine</span> <span class="hljs-string">ten</span>)
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">recite</span>(start-bottles take-down):
+  nums <span class="hljs-operator">=</span>: start-bottles <span class="hljs-operator">..</span>
+         (start-bottles <span class="hljs-operator">-</span> take-down)<span class="hljs-operator">.++</span>
+  lines: nums.<span class="hljs-title function_ invoke__">map</span>(verse).<span class="hljs-title function_ invoke__">join</span>(<span class="hljs-string">&quot;\n&quot;</span>)
+
+<span class="hljs-keyword">defn-</span> <span class="hljs-title function_">verse</span>(num): <span class="hljs-punctuation">|</span><span class="hljs-string">
+  <span class="hljs-subst">$uc1(<span class="hljs-title function_ invoke__">bottles</span>(num))</span> hanging on the wall,
+  <span class="hljs-subst">$uc1(<span class="hljs-title function_ invoke__">bottles</span>(num))</span> hanging on the wall,
+  And if one green bottle should accidentally fall,
+  There&#x27;ll be <span class="hljs-subst">$bottles(num<span class="hljs-operator">.--</span>)</span> hanging on the wall.
+</span>
+<span class="hljs-keyword">defn-</span> <span class="hljs-title function_">bottles</span>(num):
+  <span class="hljs-keyword">case</span> num:
+    <span class="hljs-number">0</span>    : <span class="hljs-string">&#x27;no green bottles&#x27;</span>
+    <span class="hljs-number">1</span>    : <span class="hljs-string">&#x27;one green bottle&#x27;</span>
+    <span class="hljs-keyword">else</span> : <span class="hljs-string">&quot;<span class="hljs-subst">$(nums.<span class="hljs-variable">$num</span>)</span> green bottles&quot;</span>
+

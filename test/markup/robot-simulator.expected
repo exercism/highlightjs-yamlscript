@@ -1,0 +1,22 @@
+<span class="hljs-meta">!YS-v0</span>
+
+dirs <span class="hljs-operator">=</span>: <span class="hljs-title function_ invoke__">qw</span>(<span class="hljs-string">north</span> <span class="hljs-string">east</span> <span class="hljs-string">south</span> <span class="hljs-string">west</span>)
+next <span class="hljs-operator">=</span>: dirs.<span class="hljs-title function_ invoke__">zipmap</span>(dirs<span class="hljs-title function_ invoke__">:cycle</span><span class="hljs-title function_ invoke__">:rest</span>)
+
+dir <span class="hljs-operator">=</span><span class="hljs-operator">::</span>
+  <span class="hljs-attr">north</span> <span class="hljs-operator">::</span> <span class="hljs-punctuation">\(</span>update <span class="hljs-variable language_">_</span> <span class="hljs-string">&#x27;y&#x27;</span> inc)
+  <span class="hljs-attr">east</span>  <span class="hljs-operator">::</span> <span class="hljs-punctuation">\(</span>update <span class="hljs-variable language_">_</span> <span class="hljs-string">&#x27;x&#x27;</span> inc)
+  <span class="hljs-attr">south</span> <span class="hljs-operator">::</span> <span class="hljs-punctuation">\(</span>update <span class="hljs-variable language_">_</span> <span class="hljs-string">&#x27;y&#x27;</span> dec)
+  <span class="hljs-attr">west</span>  <span class="hljs-operator">::</span> <span class="hljs-punctuation">\(</span>update <span class="hljs-variable language_">_</span> <span class="hljs-string">&#x27;x&#x27;</span> dec)
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">create</span>(position direction): <span class="hljs-operator">+</span>
+  {<span class="hljs-string">&#x27;position&#x27;</span> position <span class="hljs-string">&#x27;direction&#x27;</span> direction}
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">move</span>(position direction instructions):
+  reduce <span class="hljs-variable language_">_</span> <span class="hljs-title function_ invoke__">create</span>(position direction) instructions:
+    <span class="hljs-keyword">fn</span>(robot command):
+      <span class="hljs-keyword">case</span> command:
+        <span class="hljs-string">\\A</span>: <span class="hljs-title function_ invoke__">update</span>(robot <span class="hljs-string">&#x27;position&#x27;</span>  <span class="hljs-title function_ invoke__">dir</span>(robot.direction))
+        <span class="hljs-string">\\R</span>: <span class="hljs-title function_ invoke__">update</span>(robot <span class="hljs-string">&#x27;direction&#x27;</span> next)
+        <span class="hljs-string">\\L</span>: <span class="hljs-title function_ invoke__">update</span>(robot <span class="hljs-string">&#x27;direction&#x27;</span> <span class="hljs-title function_ invoke__">set/map-invert</span>(next))
+

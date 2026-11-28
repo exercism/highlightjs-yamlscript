@@ -1,0 +1,12 @@
+<span class="hljs-meta">!YS-v0</span>
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">response</span>(hey-bob):
+  <span class="hljs-keyword">condp</span> re-matches hey-bob<span class="hljs-title function_ invoke__">:trim</span>:
+    <span class="hljs-regexp">/\s*/</span>          : <span class="hljs-string">&#x27;Fine. Be that way!&#x27;</span>
+    <span class="hljs-regexp">/[^a-zA-Z]+\?/</span> : <span class="hljs-string">&#x27;Sure.&#x27;</span>
+    <span class="hljs-regexp">/[^a-z]+\?/</span>    : <span class="hljs-string">&quot;Calm down, I know what I&#x27;m doing!&quot;</span>
+    <span class="hljs-regexp">/.*\?/</span>         : <span class="hljs-string">&#x27;Sure.&#x27;</span>
+    <span class="hljs-regexp">/[^a-zA-Z]*/</span>   : <span class="hljs-string">&#x27;Whatever.&#x27;</span>
+    <span class="hljs-regexp">/[^a-z]*/</span>      : <span class="hljs-string">&#x27;Whoa, chill out!&#x27;</span>
+    <span class="hljs-keyword">else</span>           : <span class="hljs-string">&#x27;Whatever.&#x27;</span>
+

@@ -1,0 +1,18 @@
+<span class="hljs-meta">#!/usr/bin/env ys-0</span>
+
+<span class="hljs-keyword">use</span> ys::taptest: <span class="hljs-symbol">:all</span>
+<span class="hljs-keyword">load</span>: <span class="hljs-string">&#x27;acronym.ys&#x27;</span>
+
+test<span class="hljs-operator">::</span>
+- <span class="hljs-attr">name</span>: Basic
+  <span class="hljs-attr">code</span>: abbreviate(&#x27;Portable Network Graphics&#x27;)
+  <span class="hljs-attr">want</span>: PNG
+  <span class="hljs-attr">uuid</span>: 1e22cceb-c5e4-4562-9afe-aef07ad1eaf4
+
+- <span class="hljs-attr">name</span>: Lowercase words
+  <span class="hljs-attr">code</span>: abbreviate(&#x27;Ruby on Rails&#x27;)
+  <span class="hljs-attr">want</span>: ROR
+  <span class="hljs-attr">uuid</span>: 79ae3889-a5c0-4b01-baf0-232d31180c08
+
+done: <span class="hljs-number">2</span>
+

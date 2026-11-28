@@ -1,0 +1,56 @@
+<span class="hljs-meta">!YS-v0</span>
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">run</span>(capacity operations):
+  buffer <span class="hljs-operator">=</span>: <span class="hljs-title function_ invoke__">qm</span>(<span class="hljs-symbol">:B</span> (capacity <span class="hljs-operator">*</span> [<span class="hljs-literal">nil</span>]), <span class="hljs-symbol">:P</span> <span class="hljs-number">0</span>)
+  reduce <span class="hljs-variable language_">_</span> buffer operations:
+    <span class="hljs-keyword">fn</span>(buffer op):
+      op item pass want <span class="hljs-operator">=</span>:
+        slice op<span class="hljs-operator">::</span> [operation, item,
+                    should_succeed, expected]
+      args <span class="hljs-operator">=</span>:
+        <span class="hljs-keyword">condp</span> eq op:
+          <span class="hljs-string">&#x27;clear&#x27;</span>     : <span class="hljs-title function_ invoke__">qv</span>(buffer)
+          <span class="hljs-string">&#x27;read&#x27;</span>      : <span class="hljs-title function_ invoke__">qv</span>(buffer pass want)
+          <span class="hljs-string">&#x27;write&#x27;</span>     : <span class="hljs-title function_ invoke__">qv</span>(buffer pass item)
+          <span class="hljs-string">&#x27;overwrite&#x27;</span> : <span class="hljs-title function_ invoke__">qv</span>(buffer pass item)
+      <span class="hljs-title function_ invoke__">value</span>(<span class="hljs-string">&quot;op-<span class="hljs-subst">$op</span>&quot;</span>) : args*
+  qm:
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">op-clear</span>(buffer):
+  hash-map: <span class="hljs-symbol">:B</span> (buffer.B<span class="hljs-operator">.#</span> <span class="hljs-operator">*</span> [<span class="hljs-literal">nil</span>]) <span class="hljs-symbol">:P</span> <span class="hljs-number">0</span>
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">op-read</span>(buffer pass want):
+  cell <span class="hljs-operator">=</span>: buffer.B.<span class="hljs-title function_ invoke__">nth</span>(buffer.P)
+  <span class="hljs-keyword">when</span> pass:
+    <span class="hljs-keyword">when-not</span> cell:
+      die: <span class="hljs-title function_ invoke__">S</span>(<span class="hljs-string">&quot;Can&#x27;t read:\ &quot;</span> buffer)
+    <span class="hljs-keyword">when</span> cell <span class="hljs-operator">!=</span> want:
+      die: <span class="hljs-string">&quot;Bad read:\ <span class="hljs-subst">$cell</span> != <span class="hljs-subst">$want</span> (<span class="hljs-subst">$buffer</span>)&quot;</span>
+  hash-map:
+    <span class="hljs-symbol">:B</span> <span class="hljs-title function_ invoke__">assoc-in</span>(buffer.B [buffer.P] <span class="hljs-literal">nil</span>)
+    <span class="hljs-symbol">:P</span> (buffer.P<span class="hljs-operator">.++</span> <span class="hljs-operator">%</span> buffer.B<span class="hljs-operator">.#</span>)
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">op-write</span>(buffer pass item):
+  B P <span class="hljs-operator">=</span>: buffer.<span class="hljs-title function_ invoke__">slice</span>(<span class="hljs-title function_ invoke__">q</span>(B P))
+  I <span class="hljs-operator">=</span>:
+    reduce <span class="hljs-punctuation">\(</span><span class="hljs-variable">%1</span> <span class="hljs-operator">||</span> (<span class="hljs-title function_ invoke__">get</span>(B <span class="hljs-variable">%2</span>)<span class="hljs-operator">.!</span> <span class="hljs-operator">&amp;&amp;</span> <span class="hljs-variable">%2</span>)):
+      <span class="hljs-literal">nil</span> (<span class="hljs-title function_ invoke__">range</span>(P B<span class="hljs-operator">.#</span>) <span class="hljs-operator">+</span> <span class="hljs-title function_ invoke__">range</span>(<span class="hljs-number">0</span> P))
+
+  <span class="hljs-keyword">if</span> I:
+    assoc-in: buffer [<span class="hljs-symbol">:B</span> I] item
+    <span class="hljs-keyword">when</span> pass: <span class="hljs-title function_ invoke__">die</span>(<span class="hljs-string">&#x27;Full buffer&#x27;</span>)
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">op-overwrite</span>(buffer pass item):
+  <span class="hljs-keyword">if</span> <span class="hljs-title function_ invoke__">some</span>(nil? buffer.B):
+    op-write: buffer pass item
+    <span class="hljs-keyword">else</span>:
+      buffer <span class="hljs-operator">=</span>:
+        assoc-in: buffer [<span class="hljs-symbol">:B</span> buffer.P] item
+      P <span class="hljs-operator">=</span>: buffer.P<span class="hljs-operator">.++</span> <span class="hljs-operator">%</span> buffer.B<span class="hljs-operator">.#</span>
+      assoc-in: buffer [<span class="hljs-symbol">:P</span>] P
+
+
+
+<span class="hljs-comment"># TODO:</span>
+<span class="hljs-comment"># op:operation item pass:should_succeed want:expected =: {op}</span>
+

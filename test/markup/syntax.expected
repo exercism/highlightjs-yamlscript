@@ -1,0 +1,45 @@
+<span class="hljs-meta">#!/usr/bin/env ys-0</span>
+<span class="hljs-comment"># Numbers, characters and literals</span>
+nums <span class="hljs-operator">=</span>: [<span class="hljs-number">1</span> <span class="hljs-number">-2</span> <span class="hljs-number">3.5</span> <span class="hljs-number">1e10</span> <span class="hljs-number">0xff</span> <span class="hljs-number">0o17</span> <span class="hljs-number">2r1010</span> <span class="hljs-number">1/3</span> <span class="hljs-number">42N</span> <span class="hljs-number">\\Inf</span>]
+chars <span class="hljs-operator">=</span>: [<span class="hljs-string">\\a</span> <span class="hljs-string">\\space</span> <span class="hljs-string">\\newline</span> <span class="hljs-string">\\*</span>]
+flags <span class="hljs-operator">=</span>: [<span class="hljs-literal">true</span> <span class="hljs-literal">false</span> <span class="hljs-literal">nil</span>]
+
+<span class="hljs-comment"># Strings</span>
+single <span class="hljs-operator">=</span>: <span class="hljs-string">&#x27;It&#x27;&#x27;s here&#x27;</span>
+double <span class="hljs-operator">=</span>: <span class="hljs-string">&quot;Tab:\t <span class="hljs-subst">$name</span> and <span class="hljs-subst">$(<span class="hljs-number">1</span> <span class="hljs-operator">+</span> <span class="hljs-number">2</span>)</span> and <span class="hljs-subst">$f(x)</span>&quot;</span>
+
+<span class="hljs-comment"># Sets, anonymous functions and keywords</span>
+s <span class="hljs-operator">=</span>: <span class="hljs-punctuation">\{</span><span class="hljs-number">1</span> <span class="hljs-number">2</span> <span class="hljs-number">3</span>}
+inc2 <span class="hljs-operator">=</span>: <span class="hljs-punctuation">\(</span><span class="hljs-variable language_">_</span> <span class="hljs-operator">+</span> <span class="hljs-number">2</span>)
+opts <span class="hljs-operator">=</span>: {<span class="hljs-symbol">:a</span> <span class="hljs-number">1</span> <span class="hljs-symbol">:b-c</span> <span class="hljs-number">2</span>}
+
+<span class="hljs-comment"># Calls and chains</span>
+total <span class="hljs-operator">=</span>: <span class="hljs-title function_ invoke__">str/join</span>(<span class="hljs-string">&#x27;, &#x27;</span> xs).<span class="hljs-title function_ invoke__">trim</span>()<span class="hljs-title function_ invoke__">:lc</span><span class="hljs-operator">.#</span>
+first <span class="hljs-operator">=</span>: xs.0 <span class="hljs-operator">+</span> xs.<span class="hljs-variable">$i</span> <span class="hljs-operator">+</span> xs<span class="hljs-operator">.$</span>
+x <span class="hljs-operator">+=</span>: <span class="hljs-number">1</span>
+y <span class="hljs-operator">||=</span>: <span class="hljs-number">2</span>
+
+<span class="hljs-keyword">defn-</span> <span class="hljs-title function_">greet</span>(name<span class="hljs-operator">=</span><span class="hljs-string">&#x27;world&#x27;</span>): <span class="hljs-meta">!:say</span>
+  <span class="hljs-string">&quot;Hello, <span class="hljs-subst">$name</span>!&quot;</span> <span class="hljs-comment">\&quot;an inline comment&quot;</span>
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">multi</span>:
+  (): <span class="hljs-number">0</span>
+  (x): x
+
+ratio <span class="hljs-operator">=</span>: a <span class="hljs-operator">/</span> b  <span class="hljs-comment"># a comment</span>
+re <span class="hljs-operator">=</span>: <span class="hljs-regexp">/a#b\/c/</span>
+
+config <span class="hljs-operator">=</span><span class="hljs-operator">::</span>
+  <span class="hljs-attr">name</span>: Bob
+  <span class="hljs-attr">age</span>: <span class="hljs-number">42</span>
+  <span class="hljs-attr">tags</span>: [a, b]
+  <span class="hljs-attr">note</span>: don&#x27;t &quot;quote&quot; me
+  <span class="hljs-attr">code</span><span class="hljs-operator">::</span> <span class="hljs-title function_ invoke__">inc</span>(<span class="hljs-number">41</span>)
+  <span class="hljs-attr">run</span><span class="hljs-operator">::</span>
+    say: <span class="hljs-string">&#x27;code again&#x27;</span>
+  <span class="hljs-attr">empty</span>: <span class="hljs-literal">~</span>
+  <span class="hljs-attr">text</span>: <span class="hljs-punctuation">|</span><span class="hljs-string">
+    A block of $plain text</span>
+  - item
+after <span class="hljs-operator">=</span>: <span class="hljs-string">&#x27;back in code&#x27;</span>
+

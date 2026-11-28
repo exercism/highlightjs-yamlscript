@@ -1,0 +1,17 @@
+<span class="hljs-meta">!YS-v0</span>
+
+secs <span class="hljs-operator">=</span>: <span class="hljs-number">365.25</span> <span class="hljs-operator">*</span> <span class="hljs-number">24</span> <span class="hljs-operator">*</span> <span class="hljs-number">60</span> <span class="hljs-operator">*</span> <span class="hljs-number">60</span>
+planets <span class="hljs-operator">=</span><span class="hljs-operator">::</span>
+  <span class="hljs-attr">Mercury</span> <span class="hljs-operator">::</span> secs <span class="hljs-operator">*</span> <span class="hljs-number">0.2408467</span>
+  <span class="hljs-attr">Venus</span>   <span class="hljs-operator">::</span> secs <span class="hljs-operator">*</span> <span class="hljs-number">0.61519726</span>
+  <span class="hljs-attr">Earth</span>   <span class="hljs-operator">::</span> secs <span class="hljs-operator">*</span> <span class="hljs-number">1.0</span>
+  <span class="hljs-attr">Mars</span>    <span class="hljs-operator">::</span> secs <span class="hljs-operator">*</span> <span class="hljs-number">1.8808158</span>
+  <span class="hljs-attr">Jupiter</span> <span class="hljs-operator">::</span> secs <span class="hljs-operator">*</span> <span class="hljs-number">11.862615</span>
+  <span class="hljs-attr">Saturn</span>  <span class="hljs-operator">::</span> secs <span class="hljs-operator">*</span> <span class="hljs-number">29.447498</span>
+  <span class="hljs-attr">Uranus</span>  <span class="hljs-operator">::</span> secs <span class="hljs-operator">*</span> <span class="hljs-number">84.016846</span>
+  <span class="hljs-attr">Neptune</span> <span class="hljs-operator">::</span> secs <span class="hljs-operator">*</span> <span class="hljs-number">164.79132</span>
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">age</span>(planet seconds):
+  seconds.<span class="hljs-title function_ invoke__">div</span>(planets.<span class="hljs-variable">$planet</span> <span class="hljs-operator">||</span> <span class="hljs-title function_ invoke__">die</span>(<span class="hljs-string">&#x27;not a planet&#x27;</span>))
+    .<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;%.2f&#x27;</span>)<span class="hljs-title function_ invoke__">:F</span>
+

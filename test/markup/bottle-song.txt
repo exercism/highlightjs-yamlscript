@@ -1,0 +1,22 @@
+!YS-v0
+
+nums =:
+  zipmap (2 .. 10):
+    qw(two three four five six seven eight nine ten)
+
+defn recite(start-bottles take-down):
+  nums =: start-bottles ..
+         (start-bottles - take-down).++
+  lines: nums.map(verse).join("\n")
+
+defn- verse(num): |
+  $uc1(bottles(num)) hanging on the wall,
+  $uc1(bottles(num)) hanging on the wall,
+  And if one green bottle should accidentally fall,
+  There'll be $bottles(num.--) hanging on the wall.
+
+defn- bottles(num):
+  case num:
+    0    : 'no green bottles'
+    1    : 'one green bottle'
+    else : "$(nums.$num) green bottles"

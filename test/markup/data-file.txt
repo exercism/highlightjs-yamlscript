@@ -1,0 +1,10 @@
+!YS-v0:
+
+name: YAMLScript
+version: 0.1
+answer:: 6 * 7
+greeting: !
+  str: 'Hello, ' 'world'
+items:
+- one
+- 2

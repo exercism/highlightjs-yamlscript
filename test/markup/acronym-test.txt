@@ -1,0 +1,17 @@
+#!/usr/bin/env ys-0
+
+use ys::taptest: :all
+load: 'acronym.ys'
+
+test::
+- name: Basic
+  code: abbreviate('Portable Network Graphics')
+  want: PNG
+  uuid: 1e22cceb-c5e4-4562-9afe-aef07ad1eaf4
+
+- name: Lowercase words
+  code: abbreviate('Ruby on Rails')
+  want: ROR
+  uuid: 79ae3889-a5c0-4b01-baf0-232d31180c08
+
+done: 2

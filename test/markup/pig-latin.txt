@@ -1,0 +1,9 @@
+!YS-v0
+
+defn translate(phrase):
+  replace phrase:
+    /(?x)
+      ([^aeioquxy\s]*
+       (?:qu|q|x|y)?)
+      ([aeiouxy]\w*)/
+    "$2$1ay"

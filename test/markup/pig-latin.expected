@@ -1,0 +1,10 @@
+<span class="hljs-meta">!YS-v0</span>
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">translate</span>(phrase):
+  replace phrase:
+    <span class="hljs-regexp">/(?x)
+      ([^aeioquxy\s]*
+       (?:qu|q|x|y)?)
+      ([aeiouxy]\w*)/</span>
+    <span class="hljs-string">&quot;$2$1ay&quot;</span>
+

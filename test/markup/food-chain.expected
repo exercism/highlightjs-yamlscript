@@ -1,0 +1,32 @@
+<span class="hljs-meta">!YS-v0</span>
+
+barn <span class="hljs-operator">=</span><span class="hljs-operator">::</span>
+- <span class="hljs-attr">fly</span>: I don&#x27;t know why she swallowed the fly. Perhaps she&#x27;ll die.
+- <span class="hljs-attr">spider</span>: It wriggled and jiggled and tickled inside her.
+- <span class="hljs-attr">bird</span>: How absurd to swallow a bird!
+- <span class="hljs-attr">cat</span>: Imagine that, to swallow a cat!
+- <span class="hljs-attr">dog</span>: What a hog, to swallow a dog!
+- <span class="hljs-attr">goat</span>: Just opened her throat and swallowed a goat!
+- <span class="hljs-attr">cow</span>: I don&#x27;t know how she swallowed a cow!
+- <span class="hljs-attr">horse</span>: She&#x27;s dead, of course!
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">recite</span>(start-verse end-verse):
+  <span class="hljs-title function_ invoke__">reduce</span>(add-verse [] (start-verse<span class="hljs-operator">.--</span> <span class="hljs-operator">..</span> end-verse<span class="hljs-operator">.--</span>))<span class="hljs-title function_ invoke__">:drop-last</span>
+
+<span class="hljs-keyword">defn</span> <span class="hljs-title function_">add-verse</span>(lines verse):
+  animal <span class="hljs-operator">=</span>: barn.<span class="hljs-variable">$verse</span><span class="hljs-title function_ invoke__">:first</span>.0
+  lines <span class="hljs-operator">.=</span>: <span class="hljs-title function_ invoke__">conj</span>(<span class="hljs-string">&quot;I know an old lady who swallowed a <span class="hljs-subst">$animal</span>.&quot;</span>)
+  lines <span class="hljs-operator">.=</span>: <span class="hljs-title function_ invoke__">conj</span>(barn.<span class="hljs-variable">$verse</span><span class="hljs-title function_ invoke__">:first</span>.1)
+  conj <span class="hljs-variable language_">_</span> <span class="hljs-string">&#x27;&#x27;</span>:
+    <span class="hljs-keyword">or</span> <span class="hljs-variable language_">_</span> lines:
+      <span class="hljs-keyword">when</span> <span class="hljs-number">0</span> <span class="hljs-operator">&lt;</span> verse <span class="hljs-operator">&lt;</span> barn<span class="hljs-operator">.#</span><span class="hljs-operator">.--</span>:
+        conj <span class="hljs-variable language_">_</span> barn.0<span class="hljs-title function_ invoke__">:first</span>.1:
+          reduce <span class="hljs-variable language_">_</span> lines (verse <span class="hljs-operator">..</span> <span class="hljs-number">1</span>):
+            <span class="hljs-keyword">fn</span>(lines verse):
+              conj lines:
+                animal1 <span class="hljs-operator">=</span>: barn.<span class="hljs-variable">$verse</span><span class="hljs-title function_ invoke__">:first</span>.0
+                animal2 <span class="hljs-operator">=</span>: barn.<span class="hljs-title function_ invoke__">nth</span>(verse<span class="hljs-operator">.--</span>)<span class="hljs-title function_ invoke__">:first</span>.0
+                <span class="hljs-string">&quot;She swallowed the <span class="hljs-subst">$animal1</span> to catch the <span class="hljs-subst">$animal2</span>.&quot;</span>:
+                  .<span class="hljs-title function_ invoke__">call</span>(<span class="hljs-keyword">fn</span>([s] <span class="hljs-keyword">if</span>((animal2 <span class="hljs-operator">!=</span> <span class="hljs-string">&#x27;spider&#x27;</span>) s
+                   <span class="hljs-title function_ invoke__">replace</span>(s <span class="hljs-regexp">/\./</span> <span class="hljs-title function_ invoke__">replace</span>(barn.1<span class="hljs-title function_ invoke__">:first</span>.1 <span class="hljs-regexp">/It/</span> <span class="hljs-string">&#x27; that&#x27;</span>))))<span class="hljs-variable language_">_</span>)
+

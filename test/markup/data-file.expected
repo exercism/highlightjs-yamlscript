@@ -1,0 +1,11 @@
+<span class="hljs-meta">!YS-v0:</span>
+
+<span class="hljs-attr">name</span>: YAMLScript
+<span class="hljs-attr">version</span>: <span class="hljs-number">0.1</span>
+<span class="hljs-attr">answer</span><span class="hljs-operator">::</span> <span class="hljs-number">6</span> <span class="hljs-operator">*</span> <span class="hljs-number">7</span>
+<span class="hljs-attr">greeting</span>: <span class="hljs-meta">!</span>
+  str: <span class="hljs-string">&#x27;Hello, &#x27;</span> <span class="hljs-string">&#x27;world&#x27;</span>
+<span class="hljs-attr">items</span>:
+- one
+- <span class="hljs-number">2</span>
+

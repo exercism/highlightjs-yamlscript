@@ -1,0 +1,30 @@
+{
+  "name": "@exercism/highlightjs-yamlscript",
+  "version": "0.0.1",
+  "description": "YAMLScript language support for Highlight.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/exercism/highlightjs-yamlscript.git"
+  },
+  "scripts": {
+    "prepare": "bun build --minify src/yamlscript.ts --outdir src",
+    "test": "bun test",
+    "dev": "vite"
+  },
+  "type": "module",
+  "module": "src/yamlscript.ts",
+  "main": "src/yamlscript.js",
+  "types": "src/yamlscript.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "highlight.js": "^11.10.0",
+    "vite": "^5.4.11"
+  },
+  "peerDependencies": {
+    "typescript": "^5.4.5"
+  }
+}
