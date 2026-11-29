@@ -1,6 +1,6 @@
 {
   "name": "@exercism/highlightjs-yamlscript",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "YAMLScript language support for Highlight.js",
   "license": "MIT",
   "repository": {
